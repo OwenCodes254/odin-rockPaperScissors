@@ -1,7 +1,8 @@
-const input = document.getElementById('input');
-const submitBtn = document.getElementById('submitBtn');
+const rockBtn = document.querySelector('.rockBtn');
+const paperBtn = document.querySelector('.paperBtn');
+const scissorsBtn = document.querySelector('.scissorsBtn');
 const result = document.querySelector('.result');
-const totalScore = document.querySelector('.score');
+
 
 // Create function for computer's logic
 let computerChoice;
@@ -13,30 +14,55 @@ function computerLogic(){
         computerChoice = 'rock';
     }else if(choice === 2){
         computerChoice = 'paper';
-    }else if(choice === 3){
+    }else{
         computerChoice = 'scissors'
     }
     console.log(computerChoice);
 }
 
 function gameResult(){
-    const userplay = input.value.toLowerCase();
-    if(userplay === ''){
-        result.textContent = 'Please pick rock, paper or scissors'
-    }
-    else if(userplay === computerChoice){
-        result.textContent = 'Tie!'
-    }else if(
-        (userplay === 'rock' && computerChoice === 'scissors') ||
-        (userplay === 'paper' && computerChoice === 'rock') ||
-        (userplay === 'scissors' && computerChoice === 'paper')
-    ){
-        result.textContent = 'You win!';
-    }else{
-        result.textContent = 'You lose!';
-    }
+    rockBtn.addEventListener('click', () =>{
+        computerLogic();
+        if(computerChoice === 'scissors'){
+            result.textContent = 'You win!';
+            result.style.backgroundColor = 'lightGreen';
+        }else if(computerChoice === 'rock'){
+            result.style.backgroundColor = 'orange';
+            result.textContent = 'It is a tie!';
+        }else{
+            result.style.backgroundColor = 'red';
+            result.textContent = 'You lose :(';
+        }
+    });
+    
+
+    paperBtn.addEventListener('click', () =>{
+        computerLogic();
+        if(computerChoice === 'rock'){
+            result.textContent = 'You win!';
+            result.style.backgroundColor = 'lightGreen';
+        }else if(computerChoice === 'paper'){
+            result.style.backgroundColor = 'orange';
+            result.textContent = 'It is a tie!';
+        }else{
+            result.style.backgroundColor = 'red';
+            result.textContent = 'You lose :(';
+        }
+    }); 
+        
+    scissorsBtn.addEventListener('click', () =>{
+        computerLogic();
+        if(computerChoice === 'paper'){
+            result.textContent = 'You win!';
+            result.style.backgroundColor = 'lightGreen';
+        }else if(computerChoice === 'scissors'){
+            result.style.backgroundColor = 'orange';
+            result.textContent = 'It is a tie!';
+        }else{
+            result.style.backgroundColor = 'red';
+            result.textContent = 'You lose :(';
+        }
+    });
 }
 
-submitBtn.addEventListener('click', computerLogic);
-
-submitBtn.addEventListener('click', gameResult);
+gameResult();
